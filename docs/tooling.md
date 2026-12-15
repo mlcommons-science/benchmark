@@ -54,7 +54,7 @@ The URL checker automatically reads this allowlist and will skip re-checking the
 ## Core Scripts (`bin/`)
 
 - `generate.py` – central file for validating YAML and producing Markdown/TeX/MkDocs artifacts. The Makefile wraps most common calls.
-- `check_structure.py` – standalone validator that compares YAML files against a template (typically `source/benchmarks-format.yaml`) and reports structural mismatches.
+- `check_structure.py` – standalone validator that compares YAML files against a template (by default the first entry loaded) and reports structural mismatches.
 - `check_log.py` – contains helper functions to filter LaTeX logs so warnings and errors surface quickly.
 - `getbib.py` – standalone utility that prints a BibTeX citation given a DOI, arXiv ID, or other supported identifier.
 

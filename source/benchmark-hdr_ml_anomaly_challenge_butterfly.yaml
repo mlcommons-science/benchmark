@@ -1,6 +1,6 @@
 - date: "2025-03-03"
   version: "v1.0"
-  last_updated: "2025-03"
+  last_updated: "2026-03"
   expired: "unknown"
   valid: "yes"
   valid_date: "2025-03-03"
@@ -9,27 +9,33 @@
   doi: "10.48550/arXiv.2503.02112"
   domain:
   - Biology & Medicine
-  focus: "Detecting hybrid butterflies via image anomaly detection in genomic-informed dataset"
+  focus: "Detecting hybrid butterflies via image anomaly detection, with generalization
+    to a mimic species"
   keywords:
   - "anomaly detection"
   - "computer vision"
-  - "genomics"
   - "butterfly hybrids"
+  - "mimicry"
   summary: |
-    Image-based challenge for detecting butterfly hybrids in microscopy-driven species data. Participants evaluate models on Codabench using image segmentation/classification. 
-  licensing: "NA"
+    Image-based anomaly detection challenge: detect hybrid Heliconius butterflies
+    (anomalies) among non-hybrid subspecies images. Training data contains one
+    species and a single "signal" hybrid; the test set adds unseen non-signal hybrids
+    and a mimic species to test generalization. Submissions output an anomaly score
+    per image and are run on Codabench.
+  licensing: "Data: CC-BY-4.0; code: MIT"
   task_types:
   - "Anomaly Detection"
   ai_capability_measured:
   - "Hybrid detection in biological systems"
   metrics:
-  - "Classification accuracy"
-  - "F1 score"
+  - "TPR at TNR = 95%"
+  - "PRC AUC"
   models:
-  - "CNN-based detectors"
+  - "BioCLIP features + SGD/SVM/kNN"
+  - "DINOv2 features + SGD/SVM/kNN"
   ml_motif:
   - Anomaly Detection
-  type: "Dataset"
+  type: "Benchmark"
   ml_task:
   - "Anomaly Detection"
   solutions: "Solution details are described in the referenced paper or repository."
@@ -50,45 +56,54 @@
       year          = {2025}
     }
   datasets:
-    links: []
+    links:
+    - name: "Challenge Data Documentation"
+      url: "https://github.com/Imageomics/HDR-anomaly-challenge/blob/main/pages/data.md"
+    - name: "Baseline training code and sample notebook"
+      url: "https://github.com/Imageomics/HDR-anomaly-challenge-sample"
   results:
     links:
-    - name: "Gemini LLM Deep Research"
-      url: "https://www.codabench.org/competitions/3764/"
-    - name: "ChatGPT LLM"
-      url: ""
+    - name: "Codabench Results Tab"
+      url: "https://www.codabench.org/competitions/3764/#/results-tab"
+    - name: "HDR Anomaly Challenge leaderboard"
+      url: "https://www.nsfhdr.org/html/mlchallenge-y1/leaderboard.html"
   fair:
     reproducible: "Yes"
     benchmark_ready: "Yes"
   ratings:
     software:
-      rating: 3
+      rating: 4
       reason: |
-        Codabench platform provides submission infrastructure but no fully maintained
-        code repository or reproducible baseline implementations.
+        Baseline, ingestion and scoring code are public and complete; the sample repo notebook is a
+        documented end-to-end walkthrough (data loading, exploration, download/checksum, training),
+        with container and conda setup instructions. Full baseline training does not run without
+        edits: training.py has placeholder paths and a hardcoded CUDA device, and run.sh has
+        placeholder paths.
     specification:
       rating: 4
       reason: |
-        Task is clearly described with domain-specific anomaly detection objectives and
-        relevant physics motivation.
+        Task, dataset format, inputs, and outputs are clearly specified; system constraints are
+        present but mostly policy-level rather than technical.
     dataset:
-      rating: 3
+      rating: 5
       reason: |
-        Dataset consists of real detector data with synthetic anomaly injections; access
-        is restricted and requires NDA, limiting openness and FAIR compliance.
+        Primary artifacts show strong FAIR alignment with documented provenance/licensing and
+        explicit train/development/final structure.
     metrics:
-      rating: 3
+      rating: 5
       reason: |
-        Standard metrics (ROC, F1, precision) are used; evaluation protocols are clear
-        but not deeply elaborated.
+        Metrics are clearly specified and implemented, and they directly capture benchmark goals.
     reference_solution:
-      rating: 2
-      reason: |
-        Baselines are partially described but lack public code or reproducible execution
-        scripts.
-    documentation:
       rating: 3
       reason: |
-        Challenge website provides basic descriptions and evaluation metrics but lacks
-        comprehensive tutorials or example workflows.
+        BioCLIP and DINOv2 feature baselines (SGD/SVM/kNN heads) are public with weights, training
+        code and explicit hyperparameters, documented via the sample notebook. Hardware is not listed
+        (code assumes a CUDA GPU), and baseline training code reports recall at 95% TNR, precision,
+        F1 and ROC-AUC on an internal split but not PRC-AUC; no baseline scores on the official
+        metrics are published.
+    documentation:
+      rating: 5
+      reason: |
+        Documentation covers task, background (hybridization and Mullerian mimicry), motivation,
+        and evaluation; the challenge is described in arXiv:2503.02112 (Campolongo et al. 2025).
 

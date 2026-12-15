@@ -2,7 +2,7 @@
   version: "v0.1.0"
   last_updated: "2026-11-18"
   expired: "no"
-  valid: true
+  valid: "yes"
   valid_date: "2026-11-18"
   name: "Smart Pixels Filter"
   url: "https://github.com/smart-pix/smartpixels-benchmark/tree/main/benchmarks/filter"
@@ -52,6 +52,7 @@
   type: "Benchmark"
   ml_task:
   - "Supervised Learning"
+  solutions: "4"
   notes: |
     Replaces the earlier "Smart Pixels for LHC" entry. Sibling benchmark: "Smart Pixels Regression", in the
     same repository. Every divergence from the paper is recorded in docs/VALIDATION.md. The paper's Table 2

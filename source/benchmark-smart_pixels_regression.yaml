@@ -1,0 +1,135 @@
+- date: "2026-11-18"
+  version: "v0.1.0"
+  last_updated: "2026-11-18"
+  expired: "no"
+  valid: true
+  valid_date: "2026-11-18"
+  name: "Smart Pixels Regression"
+  url: "https://github.com/smart-pix/smartpixels-benchmark/tree/main/benchmarks/regression"
+  doi: "10.48550/arXiv.2602.15946"
+  domain:
+  - "High Energy Physics"
+  focus: "On-chip estimation of a pixel cluster's hit position and angles, with uncertainties, under ASIC constraints"
+  keywords:
+  - "smart pixels"
+  - "on-sensor inference"
+  - "probabilistic regression"
+  - "uncertainty estimation"
+  - "quantized neural networks"
+  - "QKeras"
+  - "ASIC"
+  - "pixel detector"
+  summary: |
+    From one silicon-pixel cluster on a 16 x 16 pixel readout chip (50 x 12.5 um2 pixels, 100 um sensor),
+    predict where the particle crossed the sensor mid-plane (x, y) and its incidence angles (cot alpha,
+    cot beta), with a 1-sigma uncertainty for probabilistic models. Models train on the 3sExtended set
+    and are scored on two test sets (3s and 2s) to expose population effects. Four configurations follow
+    the paper, from 20 full-precision time frames to 2 frames with 2-bit inputs at learned thresholds and
+    quantized weights and activations. The asic track allows at most 2734 parameters, time slices 0 and 19,
+    2-bit inputs at three declared thresholds, and at most 8-bit weights and activations; an open track has
+    no constraints. The primary metric is rank_i68, the mean over x, y and beta of the 68 % shortest-interval
+    resolution relative to the quantized Full MLP reference. Residual means, predicted sigma, pulls, Gaussian
+    NLL and interval calibration are reported too. Five-seed reference runs of the paper's seven models
+    reproduce its qualitative findings; data are Zenodo 18472791 (CC-BY-4.0).
+  licensing: "Apache-2.0 (code); CC-BY-4.0 (dataset)"
+  task_types:
+  - "Regression"
+  ai_capability_measured:
+  - "Low-power, low-latency on-chip inference"
+  - "Uncertainty estimation and calibration"
+  - "Accuracy under hardware (input bit-width and quantization) constraints"
+  metrics:
+  - "rank_i68 (I68 relative to reference)"
+  - "I68 resolution (shortest 68 % interval of residuals)"
+  - "Residual mean"
+  - "Mean predicted uncertainty"
+  - "Pull mean and width"
+  - "Gaussian negative log-likelihood"
+  - "Interval calibration (1 and 2 sigma coverage)"
+  models:
+  - "Max Conv2D (multivariate-normal uncertainty head)"
+  - "Full Conv2D, Conv1D and MLP (per-variable uncertainties)"
+  - "Slim Conv2D, Conv1D and MLP (x, y, cot beta only)"
+  - "QKeras-quantized versions of each (asic track)"
+  - "Barycenter, LocalReco and Geometric non-ML baselines"
+  ml_motif:
+  - "Regression"
+  type: "Benchmark"
+  ml_task:
+  - "Supervised Learning"
+  notes: |
+    Replaces the earlier "Smart Pixels for LHC" entry together with "Smart Pixels Filter", in the same
+    repository. Every divergence from the paper (e.g. the Slim loss reduction and seed instabilities in
+    Max Conv2D) is recorded in docs/VALIDATION.md.
+  contact:
+    name: "Lindsey Gray; Jennet Dickinson"
+    email: "lagray@fnal.gov; jennet.dickinson@cornell.edu"
+  cite:
+  - |
+    @software{smartpixels_benchmark,
+      author = {Gray, Lindsey},
+      title = {Smart Pixels benchmarks},
+      version = {0.1.0},
+      year = {2026},
+      license = {Apache-2.0},
+      url = {https://github.com/smart-pix/smartpixels-benchmark}
+    }
+  - |
+    @misc{das2026onchipprobabilistic,
+      doi = {10.48550/ARXIV.2602.15946},
+      url = {https://arxiv.org/abs/2602.15946},
+      author = {Das, Arghya Ranjan and Jiang, David and Kovach-Fuentes, Rachel and Kuang, Shiqi and Mu{\~n}oz, Ana Sof{\'i}a Calle and Shekar, Danush and Dickinson, Jennet and Di Guglielmo, Giuseppe and Gray, Lindsey and Liu, Mia and Mills, Corrinne and Neubauer, Mark S. and Abadjiev, Daniel and Berry, Doug and DiPetrillo, Karri and Fahim, Farah and Gandrakota, Abhijith and Gupta, Harshul and Hirschauer, James and Howard, Eliza and Lipton, Ron and Maksimovic, Petar and Manganelli, Nick and Parpillon, Benjamin and Pearkes, Jannicke and Silvestre, Ricardo and Swartz, Morris and Syal, Chinar and Tran, Nhan and Trivedi, Amit and Ulmer, Keith and Wadud, Mohammad Abrar and Weiss, Benjamin and You, Eric},
+      title = {On-chip probabilistic inference for charged-particle tracking at the sensor edge},
+      publisher = {arXiv},
+      year = {2026}
+    }
+  - |
+    @misc{shekar2026smartpixels16x16,
+      doi = {10.5281/ZENODO.18472791},
+      url = {https://zenodo.org/doi/10.5281/zenodo.18472791},
+      author = {Shekar, Danush and Swartz, Morris and Dickinson, Jennet and Wadud, Mohammad Abrar},
+      title = {Smartpixels 16x16 datasets},
+      publisher = {Zenodo},
+      year = {2026}
+    }
+  datasets:
+    links:
+    - name: "Smartpixels 16x16 datasets, Zenodo 18472791"
+      url: "https://doi.org/10.5281/zenodo.18472791"
+  results:
+    links:
+    - name: "Regression reference leaderboard (5 seeds per model and configuration)"
+      url: "https://github.com/smart-pix/smartpixels-benchmark/blob/main/reference_results/regression/LEADERBOARD.md"
+    - name: "Validation record (paper comparison)"
+      url: "https://github.com/smart-pix/smartpixels-benchmark/blob/main/docs/VALIDATION.md"
+    - name: "Rubric self-score"
+      url: "https://github.com/smart-pix/smartpixels-benchmark/blob/main/benchmarks/regression/SCORE_REPORT.md"
+  fair:
+    reproducible: true
+    benchmark_ready: true
+  ratings:
+    software:
+      rating: 5
+      reason: |
+        None. Pinned uv environment, tests, and Slurm jobs that reran the full reference on HiPerGator.
+    specification:
+      rating: 5
+      reason: |
+        None. Task, input/output format and asic-track hardware constraints are stated and checked at scoring.
+    dataset:
+      rating: 5
+      reason: |
+        None. Public Zenodo record (CC-BY-4.0) with documented schema, containment selection, file-disjoint splits and sample IDs.
+    metrics:
+      rating: 5
+      reason: |
+        None. Resolution, bias and uncertainty-calibration metrics are defined with edge cases; ranking is fixed in code.
+    reference_solution:
+      rating: 5
+      reason: |
+        None. Seven models in four configurations trained over 5 seeds, with committed weights (sha256) and non-ML baselines.
+    documentation:
+      rating: 5
+      reason: |
+        None. The cited papers define the task, data and reference models; no paper describes this benchmark package itself.
+

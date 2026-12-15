@@ -121,9 +121,7 @@ log:
 	open -a Aquamacs content/tex/benchmarks.log
 
 structure:
-	python ${SCRIPT} --files=source/benchmarks.yaml --check_structure 
-	python ${SCRIPT} --files=source/benchmarks.yaml --check_structure --structure=source/benchmarks-addon.yaml
-	python ${SCRIPT} --files=source/benchmarks-addon.yaml --check_structure 
+	python ${SCRIPT} --files=${CHECK_FILES} --check_structure
 
 serve: mkdocs
 	cd www/science-ai-benchmarks; mkdocs serve -a $(SERVE_HOST):8000

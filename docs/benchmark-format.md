@@ -2,9 +2,9 @@
 
 This guide describes how benchmark definitions are stored in YAML and which rules contributors must follow when proposing changes. All authoritative benchmark data lives under `source/`.
 
-- `source/benchmarks.yaml` and `source/benchmarks-addon.yaml` currently hold the published catalogue.
-- `source/benchmarks-format.yaml` is the schema. It lists every field and the expected data type.
-- `source/benchmarks-sample.yaml` provides an example entry that mirrors the schema with realistic values.
+- Each published benchmark lives in its own file, `source/benchmark-<name>.yaml`, holding a single-entry list. Excluded entries live in `source/excluded/`.
+- `source/sample/benchmarks-format.yaml` is the schema. It lists every field and the expected data type.
+- `source/sample/benchmarks-sample.yaml` provides an example entry that mirrors the schema with realistic values.
 
 New YAML files can be added to the catalogue when needed—ensure they follow the same schema conventions.
 
@@ -56,7 +56,7 @@ ratings:
 
 ## Suggested Workflow
 
-1. Copy the skeleton entry from `source/benchmarks-sample.yaml` and paste it into the appropriate YAML file.
+1. Copy the skeleton entry from `source/sample/benchmarks-sample.yaml` into a new file named `source/benchmark-<your-benchmark-name>.yaml`.
 2. Fill in each field with benchmark-specific details. Quote strings and follow the indentation conventions.
 3. Run the validation commands described in `docs/tooling.md` to ensure the entry matches the schema and that referenced URLs are reachable.
 4. Review the diff to ensure only the intended YAML changes are present before opening a pull request.

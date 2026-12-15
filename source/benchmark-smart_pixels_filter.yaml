@@ -1,0 +1,145 @@
+- date: "2026-11-18"
+  version: "v0.1.0"
+  last_updated: "2026-11-18"
+  expired: "no"
+  valid: true
+  valid_date: "2026-11-18"
+  name: "Smart Pixels Filter"
+  url: "https://github.com/smart-pix/smartpixels-benchmark/tree/main/benchmarks/filter"
+  doi: "10.1088/2632-2153/ad6a00"
+  domain:
+  - "High Energy Physics"
+  focus: "On-sensor rejection of low-pT pixel clusters with a network small enough to run inside the pixel ASIC"
+  keywords:
+  - "smart pixels"
+  - "on-sensor inference"
+  - "data reduction"
+  - "quantized neural networks"
+  - "QKeras"
+  - "ASIC"
+  - "pixel detector"
+  - "HL-LHC"
+  summary: |
+    Classify one silicon-pixel cluster, seen by a 13 x 21 pixel readout chip with 50 x 12.5 um2 pixels
+    in a 100 um sensor, as coming from a high-momentum track (|pT| > 0.2 GeV, keep) or a low-momentum
+    track of either charge (reject). Inputs are the cluster's y charge profile at 4 ns (or 8 time slices)
+    and its y position. An asic track fixes the on-chip constraints (at most 2819 parameters, 2-bit
+    pixel charge at 400/1600/2400 e, 6-bit y position); an open track has none. The primary metric is
+    the background rejection at the paper's signal efficiency of 0.933, with signal efficiency, background
+    rejection and data reduction at the argmax operating point, all reweighted to the physical pT spectrum.
+    Five-seed reference runs of the paper's models reproduce Yoo et al. (2024) Table 1 within 1.3
+    point. Data are Zenodo 10783560 v3 (PixelAV, CC-BY-4.0); the package includes training, Slurm jobs,
+    committed reference weights and results, and a validated Codabench results-submission bundle.
+  licensing: "Apache-2.0 (code); CC-BY-4.0 (dataset)"
+  task_types:
+  - "Classification"
+  ai_capability_measured:
+  - "Low-power, low-latency on-chip inference"
+  - "Accuracy under hardware (parameter and bit-width) constraints"
+  metrics:
+  - "Background rejection at fixed signal efficiency (0.933)"
+  - "Signal efficiency"
+  - "Background rejection"
+  - "Data reduction"
+  - "Turn-on curve (acceptance vs pT)"
+  models:
+  - "M1: y-size + y-position dense network"
+  - "M2: y-profile + y-position dense network"
+  - "M3: 8-time-slice y-profile Conv2D network"
+  - "QM2: QKeras-quantized M2 (asic track)"
+  ml_motif:
+  - "Classification"
+  type: "Benchmark"
+  ml_task:
+  - "Supervised Learning"
+  notes: |
+    Replaces the earlier "Smart Pixels for LHC" entry. Sibling benchmark: "Smart Pixels Regression", in the
+    same repository. Every divergence from the paper is recorded in docs/VALIDATION.md. The paper's Table 2
+    estimate on CMS-internal tracked/untracked samples is not part of this release.
+  contact:
+    name: "Lindsey Gray; Jennet Dickinson"
+    email: "lagray@fnal.gov; jennet.dickinson@cornell.edu"
+  cite:
+  - |
+    @software{smartpixels_benchmark,
+      author = {Gray, Lindsey},
+      title = {Smart Pixels benchmarks},
+      version = {0.1.0},
+      year = {2026},
+      license = {Apache-2.0},
+      url = {https://github.com/smart-pix/smartpixels-benchmark}
+    }
+  - |
+    @article{Yoo_2024,
+      title = {Smart pixel sensors: towards on-sensor filtering of pixel clusters with deep learning},
+      volume = {5},
+      ISSN = {2632-2153},
+      url = {http://dx.doi.org/10.1088/2632-2153/ad6a00},
+      DOI = {10.1088/2632-2153/ad6a00},
+      number = {3},
+      journal = {Machine Learning: Science and Technology},
+      publisher = {IOP Publishing},
+      author = {Yoo, Jieun and Dickinson, Jennet and Swartz, Morris and Di Guglielmo, Giuseppe and Bean, Alice and Berry, Douglas and Blanco Valentin, Manuel and DiPetrillo, Karri and Fahim, Farah and Gray, Lindsey and Hirschauer, James and Kulkarni, Shruti R and Lipton, Ron and Maksimovic, Petar and Mills, Corrinne and Neubauer, Mark S and Parpillon, Benjamin and Pradhan, Gauri and Syal, Chinar and Tran, Nhan and Wen, Dahai and Young, Aaron},
+      year = {2024},
+      month = aug,
+      pages = {035047}
+    }
+  - |
+    @misc{parpillon2024smartpixelsinpixelai,
+      doi = {10.48550/ARXIV.2406.14860},
+      url = {https://arxiv.org/abs/2406.14860},
+      author = {Parpillon, Benjamin and Syal, Chinar and Yoo, Jieun and Dickinson, Jennet and Swartz, Morris and Di Guglielmo, Giuseppe and Bean, Alice and Berry, Douglas and Valentin, Manuel Blanco and DiPetrillo, Karri and Badea, Anthony and Gray, Lindsey and Maksimovic, Petar and Mills, Corrinne and Neubauer, Mark S. and Pradhan, Gauri and Tran, Nhan and Wen, Dahai and Fahim, Farah},
+      title = {Smart Pixels: In-pixel AI for on-sensor data filtering},
+      publisher = {arXiv},
+      year = {2024}
+    }
+  - |
+    @misc{swartz2024smartpixeldataset,
+      doi = {10.5281/ZENODO.10783560},
+      url = {https://zenodo.org/doi/10.5281/zenodo.10783560},
+      author = {Swartz, Morris and Dickinson, Jennet},
+      title = {Smart pixel dataset},
+      publisher = {Zenodo},
+      year = {2024}
+    }
+  datasets:
+    links:
+    - name: "Smart pixel dataset, Zenodo 10783560 (v3)"
+      url: "https://doi.org/10.5281/zenodo.10783560"
+  results:
+    links:
+    - name: "Filter reference leaderboard (5 seeds per model)"
+      url: "https://github.com/smart-pix/smartpixels-benchmark/blob/main/reference_results/filter/LEADERBOARD.md"
+    - name: "Validation record (paper comparison)"
+      url: "https://github.com/smart-pix/smartpixels-benchmark/blob/main/docs/VALIDATION.md"
+    - name: "Rubric self-score"
+      url: "https://github.com/smart-pix/smartpixels-benchmark/blob/main/benchmarks/filter/SCORE_REPORT.md"
+  fair:
+    reproducible: true
+    benchmark_ready: true
+  ratings:
+    software:
+      rating: 5
+      reason: |
+        None. Pinned uv environment, tests, and Slurm jobs that reran the full reference on HiPerGator.
+    specification:
+      rating: 5
+      reason: |
+        None. Task, input/output format and asic-track hardware constraints are stated and checked at scoring.
+    dataset:
+      rating: 5
+      reason: |
+        None. Public, versioned Zenodo record (CC-BY-4.0) with documented schema, file-disjoint splits and sample IDs.
+    metrics:
+      rating: 5
+      reason: |
+        None. Formulas, reweighting and edge cases are defined; the paper's stored predictions reproduce exactly.
+    reference_solution:
+      rating: 5
+      reason: |
+        None. Four reference models trained over 5 seeds, with committed weights (sha256) and every metric reported.
+    documentation:
+      rating: 5
+      reason: |
+        None. The cited papers define the task, data and reference models; no paper describes this benchmark package itself.
+

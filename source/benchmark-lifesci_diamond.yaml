@@ -2,14 +2,13 @@
   version: "2026-11-03 (55-task edition)"
   last_updated: "2026-11-03"
   expired: "no"
-  valid: true
+  valid: "yes"
   valid_date: "2026-11-03"
   name: "LifeSci Diamond"
   url: "https://www.arca.inc/blog/lifesci-diamond"
   doi: "unknown"
   domain:
-    - "Life Sciences"
-    - "Regulatory Affairs"
+    - Biology & Medicine
   focus: "Regulatory affairs deliverables for drugs, biologics and medical devices"
   keywords:
     - "regulatory affairs"
@@ -45,8 +44,7 @@
     - "Muse Wonder"
     - "Arca Auto"
   ml_motif:
-    - "Language modelling"
-    - "Tool-augmented reasoning"
+    - Reasoning & Generalization
   type: "Benchmark"
   ml_task:
     - "Natural Language Generation"
@@ -57,7 +55,8 @@
     or reviewed by regulatory specialists; eleven have not had expert review.
     Grading is stochastic and each result uses one answer per task/system.
     Full-set results cannot be independently reproduced from the public subset.
-    The contributor is affiliated with Arca; ratings are left for catalogue review.
+    The contributor is affiliated with Arca. Ratings were assigned in catalogue review
+    (graded by Claude with the benchmark-builder skill, reviewed by a maintainer).
   contact:
     name: "Arca"
     email: "contact@arca.inc"
@@ -80,25 +79,44 @@
       - name: "55-task results, methodology and run settings"
         url: "https://www.arca.inc/blog/lifesci-diamond#models-and-run-settings"
   fair:
-    reproducible: false
-    benchmark_ready: true
+    reproducible: "No"
+    benchmark_ready: "Yes"
   ratings:
     software:
-      rating: "unknown"
-      reason: "Not independently rated by the catalogue maintainers."
+      rating: 4
+      reason: |
+        Apache-2.0 harness (Bun, lockfile, CI with typecheck/tests/dry-run) is well documented and
+        runs the plain-API baselines without modification. Not complete for the benchmark as
+        scored: 45 of 55 tasks are held out and Arca's own system is not in the repository, so
+        full-set results cannot be reproduced.
     specification:
-      rating: "unknown"
-      reason: "Not independently rated by the catalogue maintainers."
+      rating: 4
+      reason: |
+        Task, item JSON format, inputs (scenario turns plus document library) and outputs (a
+        written deliverable per task) are clearly specified. No system constraints are imposed;
+        cost and tool access are reported but differ across evaluated systems.
     dataset:
-      rating: "unknown"
-      reason: "Not independently rated by the catalogue maintainers."
+      rating: 3
+      reason: |
+        Findable (unique task ids, Hugging Face dataset), interoperable (JSON/markdown, datasheet)
+        and reusable (v1.0, changelog, CC-BY-4.0, pinned harness commit). Not accessible: only 10
+        of 55 tasks are public, the rest by email request. No canonical split: the public tasks
+        are a subset of the scored set and public-subset scores are not comparable.
     metrics:
-      rating: "unknown"
-      reason: "Not independently rated by the catalogue maintainers."
+      rating: 4
+      reason: |
+        Strict pass rate is fully defined (rubric lines, penalties, jury median/majority, floor).
+        Captures performance only partially: grading by an LLM jury on one stochastic answer per
+        task, 11 of 55 answer keys without expert review, and n=55 gives wide uncertainty.
     reference_solution:
-      rating: "unknown"
-      reason: "Not independently rated by the catalogue maintainers."
+      rating: 4
+      reason: |
+        Plain-API and open-baseline runners are public, documented, list their software
+        requirements, and are evaluated on all metrics. The baselines are closed commercial
+        models (and Arca's system is closed), so they are not openly available for study.
     documentation:
-      rating: "unknown"
-      reason: "Not independently rated by the catalogue maintainers."
+      rating: 4
+      reason: |
+        Task, regulatory-affairs background, motivation (datasheet) and evaluation are clearly
+        explained. No academic paper; the primary write-up is a company blog post.
 
